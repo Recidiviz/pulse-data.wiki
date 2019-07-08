@@ -1,5 +1,5 @@
 # What is the Data Converter?
-The [data converter](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/persistence/converter) is responsible for converting the parsed [IngestInfo proto](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/ingest/models/ingest_info.proto) to a standardized [python object](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/persistence/entities.py). This process involves steps like: string normalization, date parsing, inferring unset fields and Enum parsing.
+The [data converter](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/persistence/converter) is responsible for converting the parsed [IngestInfo proto](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/ingest/models/ingest_info.proto) to a standardized [python object](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/persistence/entities.py). This process involves steps like: string normalization, date parsing, inferring unset fields and Enum parsing.
 
 # A note on enums
 Some fields on the IngestInfo proto are parsed into Enums. For example, a string parsed as a ChargeDegree must be mappable to one of: FIRST, SECOND, THIRD, FOURTH or EXTERNAL_UNKNOWN.
