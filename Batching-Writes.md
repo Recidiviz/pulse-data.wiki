@@ -10,8 +10,8 @@ We write an object called `BatchMessage` to the regions pubsub topic whether a t
 
 The fields in BatchMessage are:
 
-1. [Task](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/ingest/scrape/task_params.py)
-2. [IngestInfo](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/ingest/models/ingest_info.py)
+1. [Task](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/ingest/scrape/task_params.py)
+2. [IngestInfo](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/ingest/models/ingest_info.py)
 3. error - an error message if it exists
 4. trace_id - the trace id so the task can be found if need be
 
