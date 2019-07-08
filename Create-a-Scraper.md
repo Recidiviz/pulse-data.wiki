@@ -1,6 +1,6 @@
 Creating a Scraper
 ==================
-Before doing anything, set up your environment according to [the top-level README](https://github.com/Recidiviz/recidiviz-data/blob/master/README.md).
+Before doing anything, set up your environment according to [the top-level README](https://github.com/Recidiviz/pulse-data/blob/master/README.md).
 
 Next you'll be ready to create the scraper.
 
@@ -48,15 +48,15 @@ The script will create the following files in the directory
 It will also create a test file
 `recidiviz/tests/ingest/scrape/regions/<region_code>/<region_code>_scraper_test.py`.
 
-The parameters provided in `manifest.yaml` are used to build a [Region](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/utils/regions.py). See the docstring for a full list of what can be provided.
+The parameters provided in `manifest.yaml` are used to build a [Region](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/utils/regions.py). See the docstring for a full list of what can be provided.
 
 Note: Calling `create_scraper` with the `--vendor` option will generate a slightly different setup according to the vendor type. Explore the generated files for pertinent instructions.
 
 Writing the main scraper file
 =============================
 You will write most of the scraping logic in `<region_code>_scraper.py`. The
-scraper should inherit from [BaseScraper](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/ingest/scrape/base_scraper.py) or a
-[vendor scraper](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/scrape/vendors) and must implement the 
+scraper should inherit from [BaseScraper](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/ingest/scrape/base_scraper.py) or a
+[vendor scraper](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/scrape/vendors) and must implement the 
 following functions:
  - `__init__(self, region_name, mapping_filepath=None)`
  - `get_more_tasks(self, content, task: Task) -> List[Task]`
@@ -83,7 +83,7 @@ the `custom` field which will be passed along to the next tasks. See
 [`Task`](/recidiviz/ingest/scrape/task_params.py) for information about all of the 
 fields.
 
-The different types of tasks are found in the [Constants](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/ingest/scrape/constants.py) file and they are:
+The different types of tasks are found in the [Constants](https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/ingest/scrape/constants.py) file and they are:
 * <strong>INITIAL</strong> - This is the first request that is made.
 * <strong>GET_MORE_TASKS</strong> - This indicates that the page has more navigation that needs to be done.  In this case, the function `get_more_tasks` is called and it is the job of the method to return a list of params that was extracted from that page.
 * <strong>SCRAPE_DATA</strong> - This indicates that the page has information on it that we care about and need to scrape.  In this case `populate_data` is called and it is the users job to walk the page and populate the `ingest_info` object.
@@ -98,24 +98,24 @@ _TODO(697): Implement support for serializing and deserializing IngestInfo, such
 Most website rosters follow a couple of familiar formats. For examples, refer to
 these scrapers:
  - Data about multiple people on a single page:
-   [UsFlMartinScraper](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/scrape/regions/us_fl_martin/us_fl_martin_scraper.py)
+   [UsFlMartinScraper](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/scrape/regions/us_fl_martin/us_fl_martin_scraper.py)
  - Multiple results pages with links to individual people:
-   [BrooksJeffreyScraper](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/scrape/vendors/brooks_jeffrey/brooks_jeffrey_scraper.py)
+   [BrooksJeffreyScraper](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/scrape/vendors/brooks_jeffrey/brooks_jeffrey_scraper.py)
  - Data about an individual person spread across multiple pages:
-   [UsFlAlachuaScraper](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/scrape/regions/us_fl_alachua/us_fl_alachua_scraper.py)
+   [UsFlAlachuaScraper](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/scrape/regions/us_fl_alachua/us_fl_alachua_scraper.py)
 
 Scraping Data
 --------
 Data is scraped in `populate_data`, which receives an
-[IngestInfo](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/models/README.rst) object as a parameter,
+[IngestInfo](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/models/README.rst) object as a parameter,
 populates it with data, and returns it as a result.
 
-The [IngestInfo](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/models/README.rst) object contains classes
+The [IngestInfo](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/models/README.rst) object contains classes
 that represent information about a Person, Booking, Arrest, Charge, and Bond.
 Read the README linked here to understand what each of the fields means.
 
 You can populate the IngestInfo object manually, or use the
-[DataExtractor](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/extractor/README.md) class to populate it
+[DataExtractor](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/extractor/README.md) class to populate it
 automatically.
 
 ### Automatic Data Extraction
@@ -170,18 +170,18 @@ These values should **NOT** be used if:
 - The scraped site contains a value that does not correspond to any of the existing enum values: In this case, the enum should be extended to include a value covering the new value. If you think you've encountered a case that requires a new enum value, post a request to [scraper-writers-discuss](https://groups.google.com/forum/#!forum/scraper-writers-discuss)
 
 ### 1. Adding to the default map
-If you suspect the new string->Enum mapping should be shared across all scrapers, you should add it to the enum's default map. Enums with their default maps are in the [recidiviz/common/constants/](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/common/constants) directory.
+If you suspect the new string->Enum mapping should be shared across all scrapers, you should add it to the enum's default map. Enums with their default maps are in the [recidiviz/common/constants/](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/common/constants) directory.
 
-ex. [#522](https://github.com/Recidiviz/recidiviz-data/pull/522/)
+ex. [#522](https://github.com/Recidiviz/pulse-data/pull/522/)
 
 ### 2. Adding a region-specific override
 If you suspect the new string->Enum mapping is region-specific and should NOT
 be shared across all scrapers, you should add an override mapping to your 
 specific scraper by implementing `scraper.get_enum_overrides()`. This method
-returns an [`EnumOverrides`](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/common/constants/enum_overrides.py)
+returns an [`EnumOverrides`](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/common/constants/enum_overrides.py)
 object, which contains all mappings specific to the region, regardless of the
 Enum type. Default maps and Enum values can both be found in
-[recidiviz/common/constants/](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/common/constants).
+[recidiviz/common/constants/](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/common/constants).
 
 The `EnumOverrides` object should be built via its `EnumOverrides.Builder`, 
 which has two methods, `add` and `ignore`.
@@ -224,7 +224,7 @@ Example Flow
 ==================
 Lets walk through a website and create an example scraper.
 
-<div align="center"><img src="https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/img/home_page.png" border=0></div>
+<div align="center"><img src="https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/img/home_page.png" border=0></div>
 
 This is the homepage of a website. `get_more_tasks` is called with this page and by experimentation we see that to get a list of all the people we need to click the search button.  We inspect the network traffic to see what post data needs to be sent and our `get_more_tasks` so far looks like this:
 
@@ -241,7 +241,7 @@ This is the homepage of a website. `get_more_tasks` is called with this page and
 
 We know that by clicking the search button, it takes us to a page where we are not yet ready to scrape any data, hence our task type is GET_MORE_TASKS. The url and post_data need to actually be scraped from the page (they are shown here for simplicity).  Once this is done, `get_more_tasks` will be called again on the following webpage:
 
-<div align="center"><img src="https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/img/search_page.png" border=0></div>
+<div align="center"><img src="https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/img/search_page.png" border=0></div>
 
 Now that we are on this page, we must expand our `get_more_tasks` function to handle this:
 
@@ -269,7 +269,7 @@ Now that we are on this page, we must expand our `get_more_tasks` function to ha
 
 We detect that we are on a page with a list of people on it, and our task list should contain the URLs for all 10 people on the page.  Our scrape type for those will be SCRAPE_DATA which will call `populate_data` on the content of that page because we are ready to scrape information.  Additionally we also make sure to click next page to ensure we get everyone on the roster list, the scrape type will be GET_MORE_TASKS.  Note that `is_person_list` and `get_all_urls_and_post` are just examples, you will need to implement ways to extracts this information particular to your scraper.  Finally, the person page looks like this:
 
-<div align="center"><img src="https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/img/full_person_page.png" border=0></div>
+<div align="center"><img src="https://github.com/Recidiviz/pulse-data/blob/master/recidiviz/img/full_person_page.png" border=0></div>
 
 Because the task type was SCRAPE_DATA, the function `populate_data` will be called, so we need to implement it.  For this particular example, we will use the data extractor with the following yaml file:
 
@@ -311,7 +311,7 @@ def populate_data(self, content, task: Task,
         return ScrapedData(ingest_info=ingest_info, persist=True)
 ```
 
-The process for this is explained in the data extractor [documentation](https://github.com/Recidiviz/recidiviz-data/tree/master/recidiviz/ingest/extractor/README.md) with examples.  In most cases the data extractor should suffice but if it does not, your `populate_data` function will manually have to walk the html and extract out the relevant fields into the `ingest_info` object.
+The process for this is explained in the data extractor [documentation](https://github.com/Recidiviz/pulse-data/tree/master/recidiviz/ingest/extractor/README.md) with examples.  In most cases the data extractor should suffice but if it does not, your `populate_data` function will manually have to walk the html and extract out the relevant fields into the `ingest_info` object.
 
 Submitting Your Scraper
 =======================
