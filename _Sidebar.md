@@ -1,5 +1,9 @@
 * Architecture
   * Ingest
+    * Direct
+    * Scraping
+    * Ingest Pipeline
+    * Persistence
   * Calculation
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
