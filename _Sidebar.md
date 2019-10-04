@@ -14,7 +14,7 @@
   * Entity Matching
   * Recidivism Measurement
 * Development
-  * Local Setup
+  * [Local Development](https://github.com/Recidiviz/pulse-data/wiki/Local-Development)
   * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
   * Continuous Integration
   * Operations
