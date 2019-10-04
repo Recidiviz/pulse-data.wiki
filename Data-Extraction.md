@@ -1,4 +1,4 @@
-# Data Extractor
+# Data Extraction
 
 The Data Extractor is a set of tools designed to make the extraction of data
 from a file, such as an html page or JSON object, much simpler.  At a high
