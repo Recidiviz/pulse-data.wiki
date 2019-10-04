@@ -9,13 +9,13 @@
   * County
   * Expansion
 * Methodology
-  * Data Extraction
-  * Data Normalization
+  * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extractor)
+  * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Converter)
   * Entity Matching
   * Recidivism Measurement
 * Development
   * Local Setup
-  * Writing a Scraper
+  * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
   * Continuous Integration
   * Operations
     * Logging, Monitoring, Alerting
