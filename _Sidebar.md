@@ -1,4 +1,4 @@
-* Architecture
+* [Architecture](https://github.com/Recidiviz/pulse-data/wiki/Architectural-Overview)
   * Ingest
     * Direct
     * Scraping
