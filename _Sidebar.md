@@ -7,13 +7,13 @@
   * Calculation
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
-    * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-tables)
+    * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-Tables)
 * Schemas
   * State Corrections and Supervision
   * [County Corrections](https://github.com/Recidiviz/pulse-data/wiki/County-Correction-Schema)
   * Expansion
 * Methodology
-  * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extractor)
+  * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extraction)
   * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Normalization)
   * Entity Matching
   * Recidivism Measurement
