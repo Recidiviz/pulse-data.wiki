@@ -13,4 +13,4 @@ The state schema is focused on corrections and supervision at present, but has b
 ## County
 The county schema is focused on jail bookings at present, including charges, sentences, bonds, holds, and so forth, to provide an accurate portrayal of the use of jails for both pre-trial detention and sentences to incarceration. The person is at the top of the entity tree and entities descend from there.
 
-TODO: diagram
+[[images/county-schema-physical.png]]
