@@ -10,7 +10,7 @@
   * Expansion
 * Methodology
   * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extractor)
-  * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Converter)
+  * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Normalization)
   * Entity Matching
   * Recidivism Measurement
 * Development
