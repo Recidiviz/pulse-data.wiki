@@ -1,3 +1,4 @@
+* [Home](https://github.com/Recidiviz/pulse-data/wiki)
 * [Architecture](https://github.com/Recidiviz/pulse-data/wiki/Architectural-Overview)
   * Ingest
     * Direct
