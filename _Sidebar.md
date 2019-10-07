@@ -27,4 +27,4 @@
   * Operations
     * Logging, Monitoring, Alerting
     * Database Ops
-    * Release and Deploy
+    * [Release and Deploy](https://github.com/Recidiviz/pulse-data/wiki/Release-and-Deploy)
