@@ -14,7 +14,7 @@ TODO: Details about Dataflow pipeline structure and development
 
 ## IO
 
-TODO: diagram showing read from BQ, write back to BQ multiple tables
+[[images/dataflow-input-output.png]]
 
 ### Input
 
