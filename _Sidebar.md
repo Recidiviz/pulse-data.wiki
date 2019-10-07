@@ -6,7 +6,7 @@
     * Ingest Pipeline
     * Persistence
   * Calculation
-    * Updating BigQuery Views
+    * [Updating BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
     * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-Tables)
