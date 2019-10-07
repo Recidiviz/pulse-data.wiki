@@ -6,6 +6,7 @@
     * Ingest Pipeline
     * Persistence
   * Calculation
+    * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
     * [Updating BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
