@@ -5,6 +5,7 @@
     * Scraping
     * Ingest Pipeline
     * Persistence
+      * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
   * Calculation
     * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
     * [Updating BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
