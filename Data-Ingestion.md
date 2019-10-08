@@ -1,105 +1,69 @@
-# Recidiviz Data Ingest
+# Criminal Justice Data
 
-**Table of Contents**
+Criminal justice data is notoriously difficult to manage, even more so to put into action to power reform efforts.  Getting data that’s fresh and granular enough to change policy and practice is a herculean task. Products that could drive behavior change and improve outcomes are rare because the data to power them isn’t in a usable state. Several key barriers inhibit access, understanding, and utility of criminal justice data, including friction in obtaining access, insufficient sharing and tracking across systems, infrequent and irregular collection, lack of standards in collection and measurement, and impenetrable reporting.
 
-- [Recidiviz Data Ingest](#)
-	- [Ingest](#)
-		- [General structure For Individual Ingest](#)
-		- [General structure For Aggregate Ingest](#)
-                - [First time runs for aggregate ingest states](#)
-	- [Access and security](#)
-	- [Respecting other corrections system users](#)
-	- [Policy restrictions](#)
-	- [Rate limiting](#)
-	- [Contact info](#)
+We ingest data from fragmented criminal justice data silos, including jails, probation, prisons, and parole. In each jurisdiction, we establish an automated process that brings in new, raw data nightly or weekly and runs it through a pipeline that transforms it into a standardized, universal format for analysis.
 
+The ingest pipeline is designed to take lossy, uneven data across many silos, that exists in various organizational structures with various assumptions, and produces a unified and generalized dataset. There are currently three classes of channels for ingest: scrape-based individual-level ingest, scrape-based aggregate-level ingest, and direct ingest.
 
-All prison systems provide search engines, used to look up people's locations. These vary in function and in how you
-query them - some require just a last name, other require a full first and last name. Some show people who've been
-released, others don't. Most of them provide back a list of people who matched the query, their birth dates, and the
-facility they're currently being held in.
+# Ingest Channels
 
-The ingest pipeline in general is designed to take bad, uneven data that exists in various forms and produces a unified, and generalized jail dataset.  There are currently three forms of ingest: individual region ingest, aggregate ingest, and direct ingest.
+## Scraping
 
-Ingest
-------
-### General structure For Individual Ingest
-All individual level scrapers have a corresponding jail that they are scraping.  The flow for a scraper looks like this:
+Most correctional systems in America provide search engines, used to look up someone's location within the system, when they might be released, why they are there, and so forth. These vary in function and in how you query from them -- some require just a last name, others require a full first and last name. Some show people who've been released, others don't. Some of them provide a flat list of people who matched a particular query, their birth dates, but some require navigating a page-tree structure.
 
-* A nightly cron job (9pm in the regions time) will call the `start` command on a scraper.
-* Upon receiving start, a region opens a session and adds the first task for a region to its task queue
-* Every task makes a request to a page and either adds more work on to the queue, or scrapes data from the page and puts it into the structured [ingest_info](https://github.com/Recidiviz/pulse-data/wiki/Ingest-Info-object) object.  For more information on the task types and what the individual level scrapers need to implement, see [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-scraper)
-* Each get request goes through a proxy so as to protect the appengine IP and reduce odds of getting banned from a webpage
-* For every task that scrapes data, it throws the ingest_info on a pubsub topic for later processing
-* Once a region is done scraping, a batch_persistence process is triggered which reads all of the messages from the topic and writes it all in one swoop.  Every person goes through entity matching, data conversion, and validation.  The output is a standardized object that is written to the database.
+Our scraping platform provides a configuration-driven way to declare how a particular jurisdiction's data systems are structured and pull that information into our system at scale: **we scrape corrections data from nearly 1,000 counties and counting, every night.** Most of these scrapers require little code beyond boilerplate, just yaml.
 
-### General structure For Aggregate Ingest
-In addition to ingesting individual regions, we also regularly ingest state aggregate reports.  The state aggregate reports follow a very different flow.  We have two GCS buckets which coordinate the aggregate behaviour.  The first is a bucket where we download the files which trigger a cloud function if that report has not been downloaded yet.  If the report is processed successfully, it is moved to the processed bucket which prevents it from being downloaded again.
+### General scraper structure
+All individual level scrapers have a corresponding data system that they are scraping.  The flow for a scraper looks like this:
 
-* Scrape the site and return links to all existing PDF reports
-* Check each link against the `processed` bucket
-* If it does not exist, download it to the `reports` bucket
-* Once downloaded, a cloud function is triggered which hits an endpoint
-* The endpoint will cause the file to be downloaded and processed using Tabula
-* Once processed, the file is moved to the `processed` bucket so it is not downloaded again
+1. A nightly cron job (typically 9pm in the region's local time) will call the `start` command on a scraper.
+1. Upon receiving start, a region opens a new `Session` and adds the first task for a region to its task queue
+1. Every task makes a request to a page and either adds more work on to the queue, or scrapes data from the page and puts it into the structured `ingest_info` object.
+   1. For more information on the task types and what the individual level scrapers need to implement, see [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-scraper).
+1. Each outbound request goes through a proxy so as to protect the Google Cloud Platform IP reputation and reduce odds of accidentally trigger DDoS protection.
+1. For every task that scrapes data meant to be persisted (as opposed to merely passing through navigational structure), it throws the `ingest_info` on a Pub/Sub topic for [batch persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence).
+1. Once a scrape session is complete, a batch persistence process is triggered which reads all of the messages from the topic and persists it all in one transaction. Every person's entity graph goes through entity matching, data conversion, and validation. The output is a standardized set of related objects that are written to the database.
 
-We have aggregate ingest scraping for:
+### General scraper structure for aggregates
 
-* Florida
-* New York
-* California
-* Georgia
-* Tennessee
-* Kentucky
-* Hawaii
-* Texas
+In addition to ingesting individual-level data via scraping, we also regularly scrape agency-published aggregate reports. The state aggregate reports follow a different flow to deal with a different, simpler kind of informational structure. These reports tend to be PDFs that contain tables with mostly consistently structured numbers: we persist these into dedicated aggregate tables which are stitched together in our data warehouse with aggregates calculated from individual-level data.
 
-##### First time runs for aggregate ingest states
-The first time a state is run, the call to the endpoint may timeout because its downloading a lot of PDFs.  If this happens, just run it again, it is not a big issue because in theory there should only ever be one 'first run' of a state.  One important thing to note is that if a report fails to parse, and you don't intend to fix it, you must move the file to the `processed` bucket so that it doesn't re-download it every night.  Also note that if tables are dropped, all files must be moved out of the priocessed bucket or else no new data will be written.
+1. Scrape the site where the aggregate reports are published and return links to all published reports
+1. Check each link against the Cloud Storage bucket that contains already processed aggregate reports
+1. If it does not exist, download it to the Cloud Storage bucket that temporarily holds reports to be ingested
+1. Once downloaded, a Cloud Function is triggered which calls an endpoint in our PDF Parsing service (hosted on Google App Engine)
+1. The endpoint downloads the file to local memory and passes the file to the Java-based [Tabula](https://tabula.technology/) process (installed alongside our Python app in the Docker container)
+1. Via Tabula and Pandas, the file is converted into a `dataframe` that contains key-value pairs for the ingested numbers, as well as contextual information to aid in downstream analysis and stitching, such as the publish timestamp and report granularity (e.g. weekly, monthly)
+1. Once processing is complete, the file is moved to the "processed" bucket so it is not downloaded again by future ingest pipelines
 
-#### Access and security
-All scraper actions are made through server requests, with options passed as URL parameters. **All request handlers within
-the Recidiviz data tools must be secured** to be callable only from the app itself (either a cron job or a scraping task),
-or from a web browser by a project administrator.
+We have aggregate-based scraping for approximately 10 states. Those numbers are stitched together with aggregates rolled up from individual-level ingest for the counties in those same states, where there is overlap.
 
-Handlers which will only need to be called from the TaskQueue or by administrators in the browser can rely on setting
-the `login: admin` option in `app.yaml`, which uses Google user authentication to enforce end-user requests. Project
-administrators are defined in the Google Cloud Console settings.
+#### First time runs for new aggregate jurisdictions
+The first time a state is run, the call to the endpoint may timeout because it must downloading many PDFs. If this happens, just run it again: the process is idempotent, and subsequent attempts will only need to download fewer and fewer PDFs. One important thing to note is that if a report fails to parse, and you don't intend to fix it, you must move the file to the "processed" bucket so that it doesn't re-download it every night.
 
-The `login: admin` logic does not allow requests from cron jobs through. Handlers which may be called from cron jobs
-should not use `app.yaml` to enforce access, and instead use the `auth.authenticate_request` decorator function on the
-request handler. This will enable access from cron jobs, tasks, and administrators in the browser, and no one else.
+### Authentication
+All scraper actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz data tools require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
+or from an explicit API request by an authenticated admin user.
 
-*When testing using the local devserver, either of the two authentication types above will prompt an end-user in the browser
-with fake authentication and a checkbox to 'Log in as administrator'. This enables local // offline testing.*
+This is trivial to configure by adding the `@authenticate_request` decorator to request handler functions.
 
 ### Respecting other corrections system users
-Since search systems are intended to benefit public and law enforcement users as well, it's critical that we
-work in good faith to preserve the responsiveness of these systems for other users.
+Since data systems are intended to benefit the public and agency staff, it's absolutely critical that we
+work in good faith to preserve the responsiveness of these systems for other users. We strive our hardest to be good citizens.
 
 #### Policy restrictions
-Corrections systems often mention specific restrictions on automated use of these systems in either a `robots.txt` file
-directly under the top-level domain, or in site Terms and Conditions.
-
-Whenever we build a new scraper, we verify that it adheres to any current versions of either of these two documents. We
-don't yet have automated checking of changes to the `robots.txt`, but hope to get there in the near future.
+Corrections systems often mention specific restrictions on automated use of these systems in either a `robots.txt` file directly under the top-level domain, or in site Terms and Conditions. Whenever we add a new scraper, we verify that it adheres to the latest version of both of these two documents.
 
 #### Rate limiting
-By default we restrict our queries to 5QPM.
+By default we restrict our queries to the highly conservative 5 queries per minute.
 
-We also try to automate scraping for times of day when other users of search systems are less likely to be using
-them (e.g., 9pm - 9am) to further protect other intended user groups of these systems from any potential impact.
+We also automate scraping for times of day when other users of data systems are less likely to be using
+them (i.e. starting at 9pm local time and stopping at 9am local time if the session is not yet complete) to further protect other intended user groups of these systems from any potential impact.
 
 #### Contact info
-Lastly, we provide a contact e-mail address in the scraper UserAgent string to allow administrators of a search
-system to reach out to us if they notice a problem. It's important for us to be accessible to these groups in case
-issues develop that we aren't aware of.
+We provide a contact e-mail address in the scraper's user agent string to allow administrators of a search
+system to reach out to us if they notice any problem. It's important for us to be accessible to these groups in case issues develop that we aren't aware of.
 
-**Policy check**
-Check for a `robots.txt` under the root domain name of the search site, and for Terms and Conditions on the
-search site.
-
-If either disallow scraping or scraping of the URL needed for search, make a note to Recidiviz administrators
-and move on to working on a different region.
-
-If scraping is allowed, make a note of the maximum rate prescribed for later.
+#### Proxying
+As mentioned under _General scraper structure_ above, we pass each outbound request through a proxy to ensure we don't damage the IP reputation of Google Cloud Platform, and avoid accidentally triggering DDoS protection and generating unnecessary late-night pages.
