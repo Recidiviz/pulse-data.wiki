@@ -30,5 +30,5 @@
   * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
   * Operations
     * Logging, Monitoring, Alerting
-    * Database Ops
+    * [Database Ops](https://github.com/Recidiviz/pulse-data/wiki/Database-Ops)
     * [Release and Deploy](https://github.com/Recidiviz/pulse-data/wiki/Release-and-Deploy)
