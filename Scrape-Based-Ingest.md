@@ -32,28 +32,28 @@ We have aggregate-based scraping for approximately 10 states. Those numbers are 
 ### First time runs for new aggregate jurisdictions
 The first time a state is run, the call to the endpoint may timeout because it must downloading many PDFs. If this happens, just run it again: the process is idempotent, and subsequent attempts will only need to download fewer and fewer PDFs. One important thing to note is that if a report fails to parse, and you don't intend to fix it, you must move the file to the "processed" bucket so that it doesn't re-download it every night.
 
-# Authentication
+## Authentication
 All scraper actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz data tools require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
 or from an explicit API request by an authenticated admin user.
 
 This is trivial to configure by adding the `@authenticate_request` decorator to request handler functions.
 
-# Respecting other corrections system users
+## Respecting other corrections system users
 Since data systems are intended to benefit the public and agency staff, it's absolutely critical that we
 work in good faith to preserve the responsiveness of these systems for other users. We strive our hardest to be good citizens.
 
-## Policy restrictions
+### Policy restrictions
 Corrections systems often mention specific restrictions on automated use of these systems in either a `robots.txt` file directly under the top-level domain, or in site Terms and Conditions. Whenever we add a new scraper, we verify that it adheres to the latest version of both of these two documents.
 
-## Rate limiting
+### Rate limiting
 By default we restrict our queries to the highly conservative 5 queries per minute.
 
 We also automate scraping for times of day when other users of data systems are less likely to be using
 them (i.e. starting at 9pm local time and stopping at 9am local time if the session is not yet complete) to further protect other intended user groups of these systems from any potential impact.
 
-## Contact info
+### Contact info
 We provide a contact e-mail address in the scraper's user agent string to allow administrators of a search
 system to reach out to us if they notice any problem. It's important for us to be accessible to these groups in case issues develop that we aren't aware of.
 
-## Proxying
+### Proxying
 As mentioned under _General scraper structure_ above, we pass each outbound request through a proxy to ensure we don't damage the IP reputation of Google Cloud Platform, and avoid accidentally triggering DDoS protection and generating unnecessary late-night pages.
