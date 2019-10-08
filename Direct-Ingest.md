@@ -28,6 +28,7 @@ The flow for a nightly direct ingest session looks like this:
 Note that we only ingest a single piece of content at a time (such as one flat file), i.e. the concurrency limit for the direct ingest queue for a given agency is 1. This is because our ingest pipeline assumes that the state of a given entity graph in the database is not going to change from one step to another, that we can proceed safely through the entire pipeline. The scale of criminal justice data, even for large agencies with rich information, is not high enough to demand that the ingest pipeline be more concurrency friendly.
 
 ## Authentication
-All ingest actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. All request handlers within the Recidiviz platform require authentication to be callable only from platform services themselves (e.g. a cron job or a scraping task), or from an explicit API request by an authenticated user.
+All ingest actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz platform require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
+or from an explicit API request by an authenticated user.
 
-This is trivial to configure by adding the @authenticate_request decorator to request handler functions.
+This is trivial to configure by adding the `@authenticate_request` decorator to request handler functions.
