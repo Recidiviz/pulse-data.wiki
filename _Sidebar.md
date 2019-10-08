@@ -3,7 +3,7 @@
   * [Ingest](https://github.com/Recidiviz/pulse-data/wiki/Data-Ingest)
     * Direct
     * [Scraping](https://github.com/Recidiviz/pulse-data/wiki/Scrape-Based-Ingest)
-    * Ingest Pipeline
+    * [Ingest Pipeline](https://github.com/Recidiviz/pulse-data/wiki/Ingest-Pipeline)
     * Persistence
       * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
   * Calculation
