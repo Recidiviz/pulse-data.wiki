@@ -6,4 +6,4 @@ Atop this platform, we and our partners build products to power research at scal
 
 By breaking down data silos and composing a connected dataset that spans the justice system, we are able to track outcomes and perform analysis with the depth, breadth, and freshness needed to power reform of American criminal justice.
 
-The documentation in this wiki describes the platform, including its architecture, data schemas, methodology, and development. The documentation should be considered living: suggestions, bug reports, and improvements are always welcome.
+The documentation in this wiki describes the platform, including its architecture, data schemas, methodology, and development. The documentation should be considered living: suggestions, bug reports, and improvements are always welcome. Reach out to inquiries@recidiviz.org with comments or questions!
