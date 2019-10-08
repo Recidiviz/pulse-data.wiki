@@ -54,8 +54,8 @@ As an example, a scraper may be created for a jurisdiction with a page tree stru
 1. ...
 
 ## Authentication
-All scraper actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz data tools require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
-or from an explicit API request by an authenticated admin user.
+All scraper actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz platform require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
+or from an explicit API request by an authenticated user.
 
 This is trivial to configure by adding the `@authenticate_request` decorator to request handler functions.
 
