@@ -1,8 +1,8 @@
 * [Home](https://github.com/Recidiviz/pulse-data/wiki)
 * [Architecture](https://github.com/Recidiviz/pulse-data/wiki/Architectural-Overview)
-  * Ingest
+  * [Ingest](https://github.com/Recidiviz/pulse-data/wiki/Data-Ingest)
     * Direct
-    * Scraping
+    * [Scraping](https://github.com/Recidiviz/pulse-data/wiki/Scrape-Based-Ingest)
     * Ingest Pipeline
     * Persistence
       * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
