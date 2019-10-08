@@ -32,7 +32,7 @@ Cloud Tasks automatically manages everything in the queue orchestration layer, s
 
 A few internal API calls are available to control scraper function, including starting new sessions, pausing existing sessions, and stopping sessions entirely. The top-level `scraper.py` abstract class has the primary logic for responding to these requests, with a few abstract methods to delegate navigational structure to the specific scraper, be it vendor or region scraper.
 
-### Example orchestration
+### Example workflow
 As an example, a scraper may be created for a jurisdiction with a page tree structure that needs to be navigated, and a search form that will return all results when the name fields are empty. Its work might look like this:
 
 1. Enqueue task to request for main search page of person system, to get session variables
