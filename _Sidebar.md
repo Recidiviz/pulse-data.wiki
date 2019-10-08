@@ -24,6 +24,7 @@
 * Development
   * [Local Development](https://github.com/Recidiviz/pulse-data/wiki/Local-Development)
   * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
+  * Add a new schema
   * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
   * Operations
     * Logging, Monitoring, Alerting
