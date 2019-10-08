@@ -8,6 +8,7 @@
     * [Persistence](https://github.com/Recidiviz/pulse-data/wiki/Persistence)
       * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
   * Calculation
+    * [Data Warehouse](https://github.com/Recidiviz/pulse-data/wiki/Data-Warehouse)
     * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
