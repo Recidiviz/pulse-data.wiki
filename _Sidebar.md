@@ -1,7 +1,7 @@
 * [Home](https://github.com/Recidiviz/pulse-data/wiki)
 * [Architecture](https://github.com/Recidiviz/pulse-data/wiki/Architectural-Overview)
   * [Ingest](https://github.com/Recidiviz/pulse-data/wiki/Data-Ingest)
-    * Direct
+    * [Direct](https://github.com/Recidiviz/pulse-data/wiki/Direct-Ingest)
     * [Scraping](https://github.com/Recidiviz/pulse-data/wiki/Scrape-Based-Ingest)
       * [Aggregate Scraping](https://github.com/Recidiviz/pulse-data/wiki/Aggregate-Ingest)
     * [Ingest Pipeline](https://github.com/Recidiviz/pulse-data/wiki/Ingest-Pipeline)
