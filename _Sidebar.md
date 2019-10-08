@@ -29,6 +29,5 @@
   * [Update BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
   * Operations
-    * Logging, Monitoring, Alerting
     * [Database Ops](https://github.com/Recidiviz/pulse-data/wiki/Database-Ops)
     * [Release and Deploy](https://github.com/Recidiviz/pulse-data/wiki/Release-and-Deploy)
