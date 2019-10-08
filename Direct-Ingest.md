@@ -27,6 +27,24 @@ The flow for a nightly direct ingest session looks like this:
 ### Concurrency
 Note that we only ingest a single piece of content at a time (such as one flat file), i.e. the concurrency limit for the direct ingest queue for a given agency is 1. This is because our ingest pipeline assumes that the state of a given entity graph in the database is not going to change from one step to another, that we can proceed safely through the entire pipeline. The scale of criminal justice data, even for large agencies with rich information, is not high enough to demand that the ingest pipeline be more concurrency friendly.
 
+## Historical to Nightly
+New partnerships that result in direct ingest require the up-front exchange of a historical data dump (e.g. the most recent 10 years or more of data in identified systems), with the historical dump provided in the same format that nightly transfers will be sent in. This allows us to build and test the ingest mapping configurations, and to build up a base of data from which to power initial analysis and operations.
+
+The process of getting the historical dump processed in production is an iterative one:
+1. Set up an integration test harness for the direct ingest controller
+1. Working with the agency research or IT staff, come up with a first pass of the ingest mappings for a given file or set of files
+   1. Create fixtures with fake data matching the structure of those files, and set up the test cases for those files in the integration tests, iterating until those tests are passing
+   1. Run the real files through this test harness locally to see what the results of the ingest pipeline are for those files
+   1. If more changes are required, update the mappings (or controller hooks, or platform logic, as necessary), update fixture data to add new variety, and repeat this loop as necessary
+1. When we have confidently run through this loop for all files in the historical data dump, validate assumptions and expected results with agency staff through a joint validation process
+   1. If more changes are required, go back to the previous loop and return to this step to validate with staff once more
+1. If we and agency staff sign off on the mappings, run historical ingest through staging to ensure its compatibility with deployed infrastructure
+   1. Historical files tend to be very large (hundreds of thousands of rows in the case of CSV files for fundamental entities) and need to be split up. Uploading the large historical file into the staging upload bucket will cause the system to automatically split it up
+   1. Historical ingest may take several hours or more for larger agencies, so plan accordingly
+1. If historical ingest proceeds successfully through staging, coordinate with agency staff to determine how to bridge the gap between the previously provided historical data dump and the first nightly transfer
+   1. The anecdotally easiest way to do this is to have another historical dump in the same format transferred on the day that nightly ingest is scheduled to begin (we call this a "historical refresh"). If historical ingest takes long enough that it's running when the nightly ingest comes in later, nightly files will wait until historical ingest is finished to begin. By the next day, we should be fully caught up and ready for subsequent nights.
+   1. Another possible path is to proceed with the original historical dump and have agency IT staff produce a smaller dump that bridges the gap from the end of the historical dump to the first night. This is ultimately a superset of the complexity from the previous option, but some staff may prefer this route if producing a historical dump is more challenging in their system than producing a more recent, bounded dump.
+
 ## Authentication
 All ingest actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz platform require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
 or from an explicit API request by an authenticated user.
