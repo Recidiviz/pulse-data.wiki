@@ -53,23 +53,6 @@ As an example, a scraper may be created for a jurisdiction with a page tree stru
    1. Successful in parsing the page, the `IngestInfo` is published to the [batch persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence) Pub/Sub topic to be saved to the database when the session is complete and validated
 1. ...
 
-## General scraper structure for aggregates
-
-In addition to ingesting individual-level data via scraping, we also regularly scrape agency-published aggregate reports. The state aggregate reports follow a different flow to deal with a different, simpler kind of informational structure. These reports tend to be PDFs that contain tables with mostly consistently structured numbers: we persist these into dedicated aggregate tables which are stitched together in our data warehouse with aggregates calculated from individual-level data.
-
-1. Scrape the site where the aggregate reports are published and return links to all published reports
-1. Check each link against the Cloud Storage bucket that contains already processed aggregate reports
-1. If it does not exist, download it to the Cloud Storage bucket that temporarily holds reports to be ingested
-1. Once downloaded, a Cloud Function is triggered which calls an endpoint in our PDF Parsing service (hosted on Google App Engine)
-1. The endpoint downloads the file to local memory and passes the file to the Java-based [Tabula](https://tabula.technology/) process (installed alongside our Python app in the Docker container)
-1. Via Tabula and Pandas, the file is converted into a `dataframe` that contains key-value pairs for the ingested numbers, as well as contextual information to aid in downstream analysis and stitching, such as the publish timestamp and report granularity (e.g. weekly, monthly)
-1. Once processing is complete, the file is moved to the "processed" bucket so it is not downloaded again by future ingest pipelines
-
-We have aggregate-based scraping for approximately 10 states. Those numbers are stitched together with aggregates rolled up from individual-level ingest for the counties in those same states, where there is overlap.
-
-### First time runs for new aggregate jurisdictions
-The first time a state is run, the call to the endpoint may timeout because it must downloading many PDFs. If this happens, just run it again: the process is idempotent, and subsequent attempts will only need to download fewer and fewer PDFs. One important thing to note is that if a report fails to parse, and you don't intend to fix it, you must move the file to the "processed" bucket so that it doesn't re-download it every night.
-
 ## Authentication
 All scraper actions are made through server requests to our main platform application layer in Google App Engine, with options passed as query parameters. **All request handlers within the Recidiviz data tools require authentication** to be callable only from platform services themselves (e.g. a cron job or a scraping task),
 or from an explicit API request by an authenticated admin user.
