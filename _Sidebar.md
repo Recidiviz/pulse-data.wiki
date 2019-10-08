@@ -8,7 +8,6 @@
       * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
   * Calculation
     * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
-    * [Updating BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * Reporting
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
     * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-Tables)
@@ -26,6 +25,7 @@
   * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
   * Onboard a New Jurisdiction
   * Add a New Schema
+  * [Update BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
   * Operations
     * Logging, Monitoring, Alerting
