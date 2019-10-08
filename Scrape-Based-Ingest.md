@@ -2,7 +2,7 @@
 
 Most correctional systems in America provide search engines, used to look up someone's location within the system, when they might be released, why they are there, and so forth. These vary in function and in how you query from them -- some require just a last name, others require a full first and last name. Some show people who've been released, others don't. Some of them provide a flat list of people who matched a particular query, their birth dates, but some require navigating a page-tree structure.
 
-Our scraping platform provides a configuration-driven way to declare how a particular jurisdiction's data systems are structured and pull that information into our system at scale: **we scrape corrections data from nearly 1,000 counties and counting, every night.** Most of these scrapers require little code beyond boilerplate, just yaml.
+Our scraping platform provides a configuration-driven way to declare how a particular jurisdiction's data systems are structured and pull that information into our system at scale: we scrape corrections data from nearly 1,000 counties and counting, every night. Most of these scrapers require little code beyond boilerplate, just yaml.
 
 ## General scraper structure
 All individual level scrapers have a corresponding data system that they are scraping.  The flow for a scraper looks like this:
