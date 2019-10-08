@@ -5,7 +5,7 @@
     * [Scraping](https://github.com/Recidiviz/pulse-data/wiki/Scrape-Based-Ingest)
       * [Aggregate Scraping](https://github.com/Recidiviz/pulse-data/wiki/Aggregate-Ingest)
     * [Ingest Pipeline](https://github.com/Recidiviz/pulse-data/wiki/Ingest-Pipeline)
-    * Persistence
+    * [Persistence](https://github.com/Recidiviz/pulse-data/wiki/Persistence)
       * [Batch Persistence](https://github.com/Recidiviz/pulse-data/wiki/Batch-Persistence)
   * Calculation
     * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
