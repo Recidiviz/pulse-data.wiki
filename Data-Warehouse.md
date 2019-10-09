@@ -17,7 +17,7 @@ At present, our warehouse is organized in the following fashion:
 ## Orchestration
 A pipeline exists to export our individual-level data to the warehouse, run our batch calculation pipelines based on the latest data, re-materialize SQL views based on both the latest individual-level data and the latest batch output, and then export those views as needed for different consumers.
 
-TODO: diagram
+[[images/calculation-pipeline-diagram.png]]
 
 ### Export from Cloud SQL
 Every day, our staging and production databases are exported in full to our staging and production data warehouses, respectively. The export workflow is as follows:
