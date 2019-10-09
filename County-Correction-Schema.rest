@@ -1,5 +1,5 @@
-County Corrections Schema Documentation
-=======================================
+County Corrections Schema Description
+=====================================
 
 Overview
 --------
