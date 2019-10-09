@@ -82,6 +82,7 @@ or
 $ check-dev-state-alembic-version
 $ check-prod-state-alembic-version
 ```
+
 4. Apply the migration to dev by running either:
 ```bash
 # County Jails
@@ -134,7 +135,7 @@ sa.Column(
 
 ##### New table or type already present in database
 
-When `Base.metadata.create_all` is called in `server.py` when a new job starts, `CREATE` statements will be executed for any tables and enum types (**not** enum values) found in `schema.py` that are not present in the database. This can cause problems, because the newly created tables will be owned by the role used by the task that called `create_all`, rather than the database owner role.
+When `SQLAlchemyEngineManager.init_engines_for_server_postgres_instances` is called in `server.py` when a new job starts, `CREATE` statements will be executed for any tables and enum types (**not** enum values) found in one of the `schema.py` files that are not present in the database. This can cause problems, because the newly created tables will be owned by the role used by the task that called `create_all`, rather than the database owner role.
 
 The best way to avoid this problem is to follow the procedure outlined above and **not deploy against dev or prod with a change in `schema.py` without first running the corresponding migration**. However, if the problem does arise, follow the instructions in "Manual intervention" below to manually drop any unintentionally created tables, then follow the normal migration procedure to re-create them properly.
 
@@ -163,22 +164,26 @@ If the `alembic_version` values in the dev and production databases don't match 
 This is the easiest way to get `dev-data`/`dev-state-data` back into sync with `prod-data`/`prod-state-data` and the `versions` folder if it gets out of sync.
 
 1. Log into the dev Postgres instance (`dev-psql` for county jails or `dev-state-psql` for state)
+
 2. Run the following command to get a list of table names to drop:
 ```
 SELECT table_name 
 FROM information_schema.tables 
 WHERE table_schema='public' AND table_name != 'alembic_version';
 ```
+
 3. Use the results of that query to build a `DROP TABLES` query, e.g.:
 ```
 DROP TABLE public.table_name_1, ....., public.table_name_n CASCADE;
 ```
+
 4. Run the following command to get a list of enum types to drop:
 ```
 SELECT DISTINCT(pg_type.typname) 
 FROM pg_type JOIN pg_enum 
 ON pg_enum.enumtypid = pg_type.oid;
 ```
+
 5. Use the results of that query to build a `DROP TYPE` query, e.g.:
 ```
 DROP TYPE public.type_name_1, ....., public.type_name_n CASCADE;
@@ -277,13 +282,7 @@ This process is fairly finicky, especially for more complex restores. You should
 
 ## Manual intervention
 
-In the (extremely rare) case where manual operations need to be performed directly on the database (which you shouldn't do), you can run the below command (but please don't) on the data client VM to access the database with full permissions:
-
-```bash
-psql "sslmode=verify-ca sslrootcert=$SERVER_CA_PATH sslcert=$CLIENT_CERT_PATH \
-sslkey=$CLIENT_KEY_PATH hostaddr=$PROD_DATA_IP user=$PROD_DATA_MIGRATION_USER \
-dbname=$PROD_DATA_DB_NAME"
-```
+In the (extremely rare) case where manual operations need to be performed directly on the database (which you shouldn't do), you can run the below command (but please don't) on the data client VM to access the database with full permissions.
 
 The `dev-psql` and `dev-state-psql` commands always give full permissions on `dev-data` and `dev-state-data`, respectively, so manual operations there can be done freely.
 
