@@ -8,7 +8,7 @@ Combined with the barriers to data access and collection, these analytical barri
 Our calculation system strives to reduce those barriers by providing common baseline metrics and performance indicators and the tooling for sophisticated analysis, built atop our common schema.
 
 ## Calculation Channels
-There are currently three types of channels for calculation: batch processing, query processing, and manual exploration. These are described in their respective wiki pages. All of these calculations are stored in our data warehouse.
+There are currently three types of channels for calculation: batch processing, query processing, and manual exploration. All of these calculations are stored in our data warehouse.
 
 * **Batch processing** - via Cloud Dataflow, batch jobs can be executed which perform complex logic on entities and entity graphs to identify measure certain events within the justice system. For example, recidivism measurement requires looking at the full history of a person's interactions with the correctional and supervision systems. These jobs read individual-level data exported from our database to our data warehouse, and write metrics back into the data warehouse where they can be directly consumed, or joined with query results.
 * **Query processing** - BigQuery, our data warehouse, supports the registration of views: a virtual table defined by a saved SQL query. For many classes of metrics, a SQL query that joins across some number of tables is sufficient to produce the desired calculations. Views can reference other views and the tables produced by batch processing jobs, providing ample flexibility to share common query logic, produce methodological variants, and build up a common calculation language.
