@@ -14,7 +14,7 @@
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
     * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-Tables)
 * Schemas
-  * State Corrections and Supervision
+  * [State Corrections and Supervision](https://github.com/Recidiviz/pulse-data/wiki/State-Corrections-and-Supervision-Schema)
   * [County Corrections](https://github.com/Recidiviz/pulse-data/wiki/County-Correction-Schema)
   * Expansion
 * Methodology
