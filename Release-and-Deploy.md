@@ -30,7 +30,7 @@ Deploys to staging can also be done directly from an authorized developer's loca
 * It _does not_ deploy updates to `cron.yaml`.
 * It also deploys all configured calculation pipelines to Cloud Dataflow staging (separately from the main application layer on GAE).
 * It builds the Docker image based on the current state of the repository on your local machine
-* It deploys with the `--no-promote` flag, which means that traffic is not automatically split to the new version. Thus, it is _generally_ safe to deploy experimental builds to staging from local machines without impacting ongoing operations in staging (though if you update persistent state outside of GAE, then you may require coordination).
+* It deploys with the `--no-promote` flag, which means that **traffic is not automatically split to the new version**. Thus, it is _generally_ safe to deploy experimental builds to staging from local machines without impacting ongoing operations in staging (though if you update persistent state outside of GAE, then you may require coordination).
 
 The command is run as such: `./deploy_local_to_staging.sh v1.1.15`
 
