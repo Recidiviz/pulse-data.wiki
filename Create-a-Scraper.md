@@ -60,7 +60,7 @@ scraper should inherit from [BaseScraper](https://github.com/Recidiviz/pulse-dat
 following functions:
  - `__init__(self, region_name, mapping_filepath=None)`
  - `get_more_tasks(self, content, task: Task) -> List[Task]`
- - `populate_data(self, content, task: Task, ingest_info: IngestInfo) -> Optional[IngestInfo]`
+ - `populate_data(self, content, task: Task, ingest_info: IngestInfo) -> ScrapedData`
 
 Navigation, if necessary, is implemented in `get_more_tasks`, while
 scraping information about people is handled in `populate_data`.
