@@ -16,10 +16,10 @@ County type describes the type of data the website has, and can be one of the fo
 1. `unified` - contains both jail and prison data
 
 For example:
-`python3 -m recidiviz.tools.create_scraper kings ny jail`
+`python -m recidiviz.tools.create_scraper kings ny jail`
 
 Multi-word counties should be enclosed in quotes:
-`python3 -m recidiviz.tools.create_scraper 'prince william' va jail`
+`python -m recidiviz.tools.create_scraper 'prince william' va jail`
 
 ###### Optional Arguments
  - `agency`: the name of the agency, e.g. `Foo County Sheriff's Office`
@@ -33,7 +33,7 @@ Multi-word counties should be enclosed in quotes:
 
 
 For example:
-`python3 -m recidiviz.tools.create_scraper lake indiana jail --timezone='America/Chicago'`
+`python -m recidiviz.tools.create_scraper lake indiana jail --timezone='America/Chicago'`
 
 
 Initial Setup
