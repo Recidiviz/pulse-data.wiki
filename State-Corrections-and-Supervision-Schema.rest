@@ -798,27 +798,58 @@ The Supervision Violation object represents any violations recorded against a pe
 ========================================== =============================================================================================================================================================================================================================
 **supervision_violation_id**               Unique identifier for a violation. If not specified, one will be generated.
 
-**violation_type**                         The type of violation.
-
-                                           Valid values:
-
-                                           -  Absconded
-                                           -  Felony
-                                           -  Misdemeanor
-                                           -  Municipal
-                                           -  Technical
-
 **violation_date**                         The date on which the violation took place.
 
 **is_violent**                             Whether or not the violation was violent in nature.
-
-**violated_conditions**                    Any conditions of the terms of parole which were violated.
 
 **state_code**                             The code of the state where the violation took place.
 
 **supervision_violation_responses**        A list of Supervision Violation Response objects representing any official responses to the violation.
 
+**supervision_violation_types**            A list of Supervision Violation Type Entry objects representing all types of violations recorded by this particular violation.
+
+**supervision_violated_conditions**        A list of Supervision Violated Condition Entry objects representing all conditions which were violated by this particular violation.
+
 ========================================== =============================================================================================================================================================================================================================
+
+Supervision Violation Type Entry
+--------------------------------
+The Supervision Violation Type Entry object represents each specific violation type that was composed within a single violation. Each supervision violation has zero to many such violation types. For example, a single violation may have been reported for both absconsion and a technical violation. However, it may also be the case that separate violations were recorded for both an absconsion and a technical violation which were related in the real world. The drawing line is how the violation is itself reported in the source data: if a single violation report filed by an agency staff member includes multiple types of violations, then it will be ingested into our schema as a single supervision violation with multiple supervision violation type entries.
+
+============================================ =======================================================================================================================================================================================================================================
+**Field Name**                               **Description**
+============================================ =======================================================================================================================================================================================================================================
+**supervision_violation_type_entry_id**      Unique identifier for a violation type entry. If not specified, one will be generated.
+
+**violation_type**                           The type of violation.
+
+                                             Valid values:
+
+                                             -  Absconded
+                                             -  Escaped
+                                             -  Felony
+                                             -  Misdemeanor
+                                             -  Municipal
+                                             -  Technical
+
+**state_code**                               The code of the state under whose supervision the violation is committed.
+
+============================================ =======================================================================================================================================================================================================================================
+
+Supervision Violated Condition Entry
+------------------------------------
+The Supervision Violated Condition Entry object represents a particular condition of supervision which was violated by a particular supervision violation. Each supervision violation has zero to many violated conditions. For example, a violation may be recorded because a brand new charge has been brought against the supervised person.
+
+============================================ =======================================================================================================================================================================================================================================
+**Field Name**                               **Description**
+============================================ =======================================================================================================================================================================================================================================
+**supervision_violated_condition_entry_id**      Unique identifier for a violation type entry. If not specified, one will be generated.
+
+**condition**                                    The specific condition of supervision which was violated.
+
+**state_code**                                   The code of the state under whose supervision the violation is committed.
+
+============================================ =======================================================================================================================================================================================================================================
 
 Supervision Violation Response
 ------------------------------
@@ -826,48 +857,68 @@ The Supervision Violation Response object represents the official responses to a
 
 As described under Incarceration Period, any Supervision Violation Response which leads to a revocation back to prison should be linked to the subsequent period of incarceration. This can be done implicitly in entity matching, or can be marked explicitly in incoming data, either here or on the incarceration period as the case may be.
 
-========================================== =============================================================================================================================================================================================================================
-**Field Name**                             **Description**
-========================================== =============================================================================================================================================================================================================================
-**supervision_violation_response_id**      Unique identifier for a response. If not specified, one will be generated.
+============================================= =============================================================================================================================================================================================================================
+**Field Name**                                **Description**
+============================================= =============================================================================================================================================================================================================================
+**supervision_violation_response_id**         Unique identifier for a response. If not specified, one will be generated.
 
-**response_type**                          The type of response to the violation.
+**response_type**                             The type of response to the violation.
 
-                                           Valid values:
+                                              Valid values:
+   
+                                              -  Citation
+                                              -  Violation Report
+                                              -  Permanent Decision
+                                              -  Municipal
+                                              -  Technical
 
-                                           -  Citation
-                                           -  Violation Report
-                                           -  Permanent Decision
-                                           -  Municipal
-                                           -  Technical
+**response_date**                             The date on which the response was made official.
 
-**response_date**                          The date on which the response was made official.
+**is_draft**                                  Whether or not this is response is still a draft, i.e. is not yet finalized by the deciding body.
 
-**decision**                               The specific decision that was made in response, if applicable.
+**state_code**                                The code of the state under whose jurisdiction the response is enforced.
 
-                                           Valid values:
+**deciding_body_type**                        The type of decision-making body who made the decision, such as a supervising officer or a parole board or a judge
 
-                                           -  Continuance
-                                           -  Extension
-                                           -  Revocation
-                                           -  Suspension
+**decision_agents**                           A list of Agent objects representing each individual responsible for making the decision in response to the violation.
 
-**revocation_type**                        The specific type of revocation that the person will be subject to, if applicable.
+**supervision_violation_response_decisions**  A list of Supervision Violation Response Decision Entry objects representing each specific decision made as part of this violation response.
 
-                                           Valid values:
+============================================= =============================================================================================================================================================================================================================
 
-                                           -  Reincarceration
-                                           -  Return to Supervision
-                                           -  Shock Incarceration
-                                           -  Treatment in Prison
+Supervision Violation Response Decision Entry
+---------------------------------------------
+The Supervision Violation Response Decision Entry object represents each specific decision made in response to a particular supervision violation. Each supervision violation response has zero to many such decisions. Decisions are essentially the final consequences of a violation, actions such as continuance, privileges revoked, or revocation.
 
-**state_code**                             The code of the state under whose jurisdiction the response is enforced.
+==================================================== =======================================================================================================================================================================================================================================
+**Field Name**                                       **Description**
+==================================================== =======================================================================================================================================================================================================================================
+**supervision_violation_response_decision_entry_id**      Unique identifier for a response decision entry. If not specified, one will be generated.
 
-**deciding_body_type**                     The type of decision-making body who made the decision, such as a supervising officer or a parole board or a judge
+**decision**                                         A specific decision that was made in response, if applicable.
 
-**decision_agents**                        A list of Agent objects representing each individual responsible for making the decision in response to the violation.
+                                                     Valid values:
 
-========================================== =============================================================================================================================================================================================================================
+                                                     -  Continuance
+                                                     -  Delayed Action
+                                                     -  Extension
+                                                     -  Revocation
+                                                     -  Privileges Revoked
+                                                     -  Service Termination
+                                                     -  Suspension
+
+**revocation_type**                                  The specific type of revocation that the person will be subject to, if applicable.
+
+                                                     Valid values:
+
+                                                     -  Reincarceration
+                                                     -  Return to Supervision
+                                                     -  Shock Incarceration
+                                                     -  Treatment in Prison
+
+**state_code**                                       The code of the state under whose jurisdiction the response is enforced.
+
+==================================================== =======================================================================================================================================================================================================================================
 
 Program Assignment
 ------------------
