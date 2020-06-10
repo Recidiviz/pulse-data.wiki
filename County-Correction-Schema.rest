@@ -146,6 +146,8 @@ The Booking object represents information about a single “stay” in jail, pri
                            -  In Custody
 
                            -  Released
+
+                           - Inferred Released
 **facility**               The name of the facility the person is (or was) being held in on this booking.
 **classification**         Security classification of the person with respect to this booking.
 
@@ -207,6 +209,9 @@ The Charge object holds information on a single charge. Each booking may have se
                      -  Second
 
                      -  Third
+
+                     -  Fourth
+
 **charge_class**     Charge class.
 
                      Valid values:
@@ -215,11 +220,17 @@ The Charge object holds information on a single charge. Each booking may have se
 
                      -  Felony
 
+                     - Infraction
+
                      -  Misdemeanor
+
+                     -  Other
 
                      -  Parole violation
 
                      -  Probation violation
+
+                     -  Supervision violation for sex offense
 **level**            Charge level (e.g. 1, 2, A, B, etc.).
 **fee_dollars**      Fee associated with this charge (e.g., booking fee, court fee).
 
@@ -272,6 +283,8 @@ jurisdiction "has a hold on" the individual.
                       -  Active
 
                       -  Inactive
+
+                      - Inferred Dropped
 ===================== ==========================================================
 
 Bond
@@ -288,11 +301,13 @@ A Bond object holds information on a bond. A bond can be per charge (each charge
 
                Valid values:
 
-               -  Bond Denied
+               - Denied
 
                -  Cash
 
-               -  No Bond
+               -  Not Required
+
+               - Partial Cash
 
                -  Secured
 
@@ -301,9 +316,13 @@ A Bond object holds information on a bond. A bond can be per charge (each charge
 
                Valid values:
 
-               -  Active
+               -  Pending
 
                -  Posted
+
+               -  Revoked
+
+               -  Set
 ============== ==================================================================================================================================
 
 Sentence
