@@ -25,3 +25,10 @@ From end-to-end, the following sequence of events happens with every new ingest 
 1. From there, both batch-oriented and query-based processing generate an extensible set of metrics. Queries can reference other query results or even the results of batch jobs.
 1. Data scientists and researchers can consume and build atop both of these directly within the data warehouse to add new metrics.
 1. Finally, APIs make these metrics and analysis available to downstream applications.
+
+## Network Architecture
+Our system is deployed into two separate, functionally identical environments: staging and production. Staging is used for all forms of development and testing, while production is used exclusively for user-facing operations.
+
+Our generally networking approach is to ensconce as many of our internal services as possible within Google's Identity Aware Proxy (IAP) which provides ensures that both authorization and authentication have occurred prior to allowing any requests to reach one of our services. This is based on IAM permissions, which we configure with a set of custom roles for different kinds of internal users. The primary components which exist outside of the boundaries of IAP are those which are required to enable user-facing functionality to operate, such as the Metric API servers that back up our Pulse Dashboard application. However, we also have a few Compute Engine VMs which are explicitly whitelisted for access to certain data stores for research and operations purposes. Even so, these are also restricted by IAM permissions
+
+[[images/network-architecture-diagram.png]]
