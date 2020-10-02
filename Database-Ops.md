@@ -94,6 +94,20 @@ or
 $ migrate-dev-state-to-head
 ```
 
+The `migrate-dev-...-to-head` scripts run all pending migrations at once, in series. If there is more than one migration to be run, and at least two of the migrations are modifying the same column on the same table, you will need to run these migrations one at time, otherwise your migration will fail.
+
+Apply the migrations one at a time by running either:
+
+```bash
+# Jails
+$ set-alembic-dev-env && alembic -c recidiviz/persistence/database/migrations/jails_alembic.ini upgrade +1
+```
+or
+```bash
+# State
+$ set-alembic-dev-state-env && alembic -c recidiviz/persistence/database/migrations/state_alembic.ini upgrade +1
+```
+
 5. Log into the dev Postgres instance (`dev-psql` for county jails or `dev-state-psql` for state) to verify that the outcome of the migration was successful. If the migration failed but still completed (i.e. the change was committed but was incorrect, rather than failing and rolling back the transaction), **do not** try to manually undo the change. Just restore `dev-data`/`dev-state-data` from its most recent daily backup, fix the migration script, and try again.
 
 6. Merge the PR. As mentioned above, once you perform this step, you **must** run the migration and deploy a new release before the next batch of jobs runs, or all jobs will fail.
@@ -108,6 +122,21 @@ or
 # State
 $ migrate-prod-state-to-head
 ```
+
+The `migrate-prod-...-to-head` scripts run all pending migrations at once, in series. If there is more than one migration to be run, and at least two of the migrations are modifying the same column on the same table, you will need to run these migrations one at time, otherwise your migration will fail.
+
+Apply the migrations one at a time by running either:
+
+```bash
+# Jails
+$ set-alembic-prod-env && alembic -c recidiviz/persistence/database/migrations/jails_alembic.ini upgrade +1
+```
+or
+```bash
+# State
+$ set-alembic-prod-state-env && alembic -c recidiviz/persistence/database/migrations/state_alembic.ini upgrade +1
+```
+
 
 8. Log into the prod Postgres instance (`readonly-prod-psql` for county jails or `readonly-prod-state-psql` for state) to verify that the outcome of the migration was successful.
 
