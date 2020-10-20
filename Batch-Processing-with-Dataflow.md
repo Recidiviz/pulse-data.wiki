@@ -15,6 +15,8 @@ The dataflow pipelines are orchestrated through Cloud Composer. Cloud Composer i
 Using Cloud Composer allows the pipelines to all run at the same time, which will be beneficial as more states are onboarded and more data has to be processed. Here is the diagram of the state specific DAG for airflow:
 [[images/state-specific-dag.png]]
 
+The Airflow UI in staging is [here](https://jef8828f38bc9738ap-tp.appspot.com/admin/) and in production [here](https://p03ca791d5f21b85cp-tp.appspot.com/admin/). 
+
 ## IO
 
 [[images/dataflow-input-output.png]]
