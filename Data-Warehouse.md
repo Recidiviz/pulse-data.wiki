@@ -38,7 +38,7 @@ Every day, our staging and production databases are exported in full to our stag
 ### Post-export calculations
 Once a daily export from Cloud SQL to BigQuery has completed, a message is published to a specific Pub/Sub topic as noted in the final step of the previous section. Different consumers can register with Pub/Sub to listen to this message and launch further downstream processes.
 
-The primary such consumer at present is a Cloud Function which triggers the launch of our Dataflow batch calculation pipelines. Further steps similar to those above monitor the successful completion of those pipelines and publish a message to another Pub/Sub topic, indicating that our batch processing is complete.
+The primary such consumer at present is a Cloud Function that triggers a directed acyclic graph in Cloud Composer that orchestrates our Dataflow batch calculation pipelines. All of the pipelines run at the same time. When a state's pipelines are finished, a message including the state's code is published to a Pub / Sub topic.  
 
 One more Cloud Function listens to the batch processing Pub/Sub topic and triggers the materialization of specific views for specific consumers in the form of metric packages. The primary use case of this at present is metric packages for our Dashboard: the results of re-running the queries for a specific set of BigQuery views are exported as JSON files to a Cloud Storage bucket where they can be retrieved by the Dashboard's backend and passed to the frontend for visualization.
 
