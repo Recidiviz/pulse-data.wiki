@@ -10,12 +10,10 @@ This design provides a calculation pipeline which will enable flexible ongoing m
 
 ## Beam/Dataflow
 
-The dataflow pipelines are orchestrated through Cloud Composer. Cloud Composer is a Google Cloud Platform product of Apache Airflow and runs operations through directed acyclic graphs (DAGs). The pipelines are triggered by a Pub / Sub topic and are run simultaneously on Dataflow. Once a particular state's pipelines are finished running, then the BigQuery to GCS export is triggered for the data associated with each state.
+The dataflow pipelines are orchestrated through Cloud Composer. Cloud Composer is a fully managed GCP service for Apache Airflow that orchestrates operations through directed acyclic graphs (DAGs). The pipelines are triggered by a Pub / Sub topic and are run simultaneously on Dataflow. Once a particular state's pipelines are finished running, then the BigQuery to GCS export is triggered for the data associated with each state.
 
 Using Cloud Composer allows the pipelines to all run at the same time, which will be beneficial as more states are onboarded and more data has to be processed. Here is the diagram of the state specific DAG for airflow:
 [[images/state-specific-dag.png]]
-
-The Airflow UI in staging is [here](https://jef8828f38bc9738ap-tp.appspot.com/admin/) and in production [here](https://p03ca791d5f21b85cp-tp.appspot.com/admin/). 
 
 ## IO
 
