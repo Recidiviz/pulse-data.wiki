@@ -11,7 +11,7 @@
     * [Data Warehouse](https://github.com/Recidiviz/pulse-data/wiki/Data-Warehouse)
     * [Batch Processing](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
   * [Reporting](https://github.com/Recidiviz/pulse-data/wiki/Reporting)
-  * [Orchestration](https://github.com/Recidiviz/pulse-data/wiki/Orchestration)  * [Orchestration](https://github.com/Recidiviz/pulse-data/wiki/Orchestration)
+  * [Orchestration](https://github.com/Recidiviz/pulse-data/wiki/Orchestration)
   * [Database Structure](https://github.com/Recidiviz/pulse-data/wiki/Database-Structure)
     * [Temporal Tables](https://github.com/Recidiviz/pulse-data/wiki/Temporal-Tables)
 * Schemas
