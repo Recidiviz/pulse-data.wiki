@@ -21,7 +21,7 @@
 * Methodology
   * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extraction)
   * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Normalization)
-  * Entity Matching
+  * [Entity Matching](https://github.com/Recidiviz/pulse-data/wiki/Entity-Matching)
   * Recidivism Measurement
 * Development
   * [Local Development](https://github.com/Recidiviz/pulse-data/wiki/Local-Development)
