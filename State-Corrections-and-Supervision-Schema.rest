@@ -784,10 +784,100 @@ Supervision Periods have zero to many Supervision Violations as children. They a
 
 **supervising_officer**                    An Agent object representing the officer supervising this person.
 
-**supervision_violations**                 A list of Supervision Violation objects representing individual violations recorded against the person during this period of incarceration.
+**case_type_entries**                      A list of Supervision Case Type Entry objects representing all case types applicable to this period of supervision.
+**supervision_contacts**                   A list of Supervision Contact objects representing individual contacts between this person and an agent during this period of supervision.
+**supervision_violations**                 A list of Supervision Violation objects representing individual violations recorded against the person during this period of supervision.
 **assessments**                            A list of Assessment objects representing assessments conducted for the person, explicitly within the context of this supervision period (some assessments point only to a person and not a supervision period).
 **program_assignments**                    A list of Program Assignment objects representing assignments of the person to rehabilitative programming, explicitly within the context of this supervision period (some program assignments point only to a person and not a supervision period).
 ========================================== =============================================================================================================================================================================================================================
+
+Supervision Case Type Entry
+---------------------------
+The Supervision Case Type Entry object represents a particular case type that applies to this period of supervision. A case type implies certain conditions of supervision that may apply, or certain "levels" or "intensity" of supervision, or certain kinds of specialized courts that generated the sentence to supervision, or even that the person being supervised may be supervised by particular kinds of officers with particular types of "caseloads" they are responsible for. A Supervision Period may have zero to many distinct case types.
+
+============================================ =======================================================================================================================================================================================================================================
+**Field Name**                               **Description**
+============================================ =======================================================================================================================================================================================================================================
+**supervision_case_type_entry_id**               Unique identifier for a case type entry. If not specified, one will be generated.
+
+**case_type**                                    The type of case that describes the associated period of supervision.
+
+                                                 Valid values:
+
+                                                 -  Alcohol / Drug
+                                                 -  Domestic Violence
+                                                 -  Drug Court
+                                                 -  Family Court
+                                                 -  General
+                                                 -  Mental Health Court
+                                                 -  Serious Mental Illness
+                                                 -  Sex Offense
+                                                 -  Veterans Court
+
+**state_code**                                   The code of the state where the person is currently supervised.
+
+============================================ =======================================================================================================================================================================================================================================
+
+Supervision Contact
+-------------------
+The Supervision Contact object represents information about a point of contact between a person under supervision and some agent representing the department, typically a supervising officer. These may include face-to-face meetings, phone calls, emails, or other such media. At these contacts, specific things may occur, such as referral to programming or written warnings or even arrest, but any and all events that happen as part of a single contact are modeled as one supervision contact.
+
+Supervision Periods have zero to many Supervision Contacts as children, and each Supervision Contact has one to many Supervision Periods as parents. This is because a given person may be serving multiple periods of supervision simultaneously in rare cases, and a given point of contact may apply to both.
+
+========================================== =============================================================================================================================================================================================================================
+**Field Name**                             **Description**
+========================================== =============================================================================================================================================================================================================================
+**supervision_contact_id**                 Unique identifier for a contact. If not specified, one will be generated.
+
+**status**                                 The current status of this contact.
+
+                                           Valid values:
+
+                                           -  Attempted
+                                           -  Completed
+
+**contact_type**                           The type of contact which took place.
+
+                                           Valid values:
+
+                                           -  Face-to-Face
+                                           -  Telephone
+                                           -  Virtual
+                                           -  Written Message
+
+**contact_date**                           The date when this contact happened.
+
+**contact_reason**                         The reason why this contact took place.
+
+                                           Valid values:
+
+                                           -  Emergency Contact
+                                           -  General Contact
+                                           -  Initial Contact
+
+**location**                               Where this contact took place.
+
+                                           Valid values:
+
+                                           -  Court
+                                           -  Field
+                                           -  Jail
+                                           -  Place of Employment
+                                           -  Residence
+                                           -  Supervision Office
+                                           -  Treatment Provider
+
+**verified_employment**                    Whether or not the person's current employment status was verified at this contact.
+
+**resulted_in_arrest**                     Whether or not this contact resulted in the person's arrest.
+
+**state_code**                             The code of the state where the person is currently supervised.
+
+**contacted_agent**                        An Agent object representing the agent who made the contact with the person.
+
+**supervision_periods**                    A list of Supervision Period objects representing each distinct period of supervision being served by the person that this contact applies to.
+========================================== =============================================================================================================================================================================================================================
+
 
 Supervision Violation
 ---------------------
