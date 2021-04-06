@@ -18,7 +18,7 @@ If it is your **first time logging in to the VM**, you will need to set a passwo
 
 ### Migration warnings and constraints
 
-- Do not make any changes to `schema.py` without also running a migration to update the database. All jobs will fail for any release in which `schema.py` does not match the database.
+- Do not make any changes to `schema.py` without also generating a migration to update the database. All jobs will fail for any release in which `schema.py` does not match the database.
 
 - A migration should consist of a single change to the schema (a single change meaning a single conceptual change, which may consist of multiple update statements). Do not group changes.
 
@@ -52,13 +52,13 @@ NOTE: There is a strange behavior that sometimes occurs with enums and auto-gene
 
 1. Update `schema.py`.
 
-2. Run `generate-prod-jails-auto-migration -m <migration name>` or `generate-prod-state-auto-migration -m <migration name>`. (Note: These do not detect changes to enum values, which is why enum value migrations require the separate process outlined above.)
+2. Run `python -m recidiviz.tools.migrations.autogenerate_migration --database <database identifier> --message <message name>` from your local machine (not `prod-data-client`). (Note: These do not detect changes to enum values, which is why enum value migrations require the separate process outlined above.)
 
 3. Check that the generated migration looks right.
 
 ##### Changing the type or format of existing data
 
-1. Run the command to generate an empty migration. Either: `generate-empty-jails-migration -m <migration name>` or `generate-empty-state-migration -m <migration name>`.
+1. Run `python -m recidiviz.tools.migrations.autogenerate_migration --database <database identifier> --message <message name>` from your local machine (not `prod-data-client`) before making any changes to `schema.py`. This should generate an empty migration.
 
 2. Follow the example in [split\_residence\_field](https://github.com/Recidiviz/recidiviz-data/blob/master/recidiviz/persistence/database/migrations/jails/versions/2019_03_06_1027_0b32488901d4_split_residence_field.py) for how to apply a transformation to existing data.
 
@@ -66,7 +66,7 @@ NOTE: There is a strange behavior that sometimes occurs with enums and auto-gene
 
 Whereas previously developers were responsible for applying migrations before merging, this is no longer the case.
 
-Migrations should **only** be applied in the context of a staging or production deployment, and they should only be run by a Recidiviz employee with the appropriate set of permissions.
+Migrations should **only** be applied in the context of a staging or production deployment, and they should only be run by a Recidiviz employee with the appropriate set of permissions. The specific commands for applying migrations are baked into the deploy scripts.
 
 #### Migration troubleshooting
 
