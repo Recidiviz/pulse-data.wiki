@@ -64,81 +64,9 @@ NOTE: There is a strange behavior that sometimes occurs with enums and auto-gene
 
 #### Applying the migration
 
-The migration and release process are tightly coupled. Once `schema.py` is updated, no new releases can be made until the database is migrated, and once the database is migrated, any new jobs on the current release (including both ingest jobs and BigQuery export jobs) may fail until a new release is made, if the schematic change is backwards incompatible. Because of this, to be completely safe, **do not merge a change to `schema.py` unless you can run the migration and deploy a new release before the next batch of jobs runs**.
+Whereas previously developers were responsible for applying migrations before merging, this is no longer the case.
 
-1. Send a PR containing the migration for review.
-
-2. Incorporate any review changes. Do not merge the PR yet.
-
-3. Check the value in the `alembic_version` table in both dev and production and ensure it's the same in both. If it isn't, check "Troubleshooting Alembic version issues" below. To check, run either:
-```bash
-# County Jails
-$ check-dev-alembic-version
-$ check-prod-alembic-version
-```
-or
-```bash
-# State
-$ check-dev-state-alembic-version
-$ check-prod-state-alembic-version
-```
-
-4. Apply the migration to dev by running either:
-```bash
-# County Jails
-$ migrate-dev-jails-to-head
-```
-or
-```bash
-# State
-$ migrate-dev-state-to-head
-```
-
-The `migrate-dev-...-to-head` scripts run all pending migrations at once, in series. If there is more than one migration to be run, and at least two of the migrations are modifying the same column on the same table, you will need to run these migrations one at time, otherwise your migration will fail.
-
-Apply the migrations one at a time by running either:
-
-```bash
-# Jails
-$ set-alembic-dev-env && alembic -c recidiviz/persistence/database/migrations/jails_alembic.ini upgrade +1
-```
-or
-```bash
-# State
-$ set-alembic-dev-state-env && alembic -c recidiviz/persistence/database/migrations/state_alembic.ini upgrade +1
-```
-
-5. Log into the dev Postgres instance (`dev-psql` for county jails or `dev-state-psql` for state) to verify that the outcome of the migration was successful. If the migration failed but still completed (i.e. the change was committed but was incorrect, rather than failing and rolling back the transaction), **do not** try to manually undo the change. Just restore `dev-data`/`dev-state-data` from its most recent daily backup, fix the migration script, and try again.
-
-6. Merge the PR. As mentioned above, once you perform this step, you **must** run the migration and deploy a new release before the next batch of jobs runs, or all jobs will fail.
-
-7. Apply the migration to prod by running either:
-```bash
-# County Jails
-$ migrate-prod-jails-to-head
-```
-or
-```bash
-# State
-$ migrate-prod-state-to-head
-```
-
-The `migrate-prod-...-to-head` scripts run all pending migrations at once, in series. If there is more than one migration to be run, and at least two of the migrations are modifying the same column on the same table, you will need to run these migrations one at time, otherwise your migration will fail.
-
-Apply the migrations one at a time by running either:
-
-```bash
-# Jails
-$ set-alembic-prod-env && alembic -c recidiviz/persistence/database/migrations/jails_alembic.ini upgrade +1
-```
-or
-```bash
-# State
-$ set-alembic-prod-state-env && alembic -c recidiviz/persistence/database/migrations/state_alembic.ini upgrade +1
-```
-
-
-8. Log into the prod Postgres instance (`readonly-prod-psql` for county jails or `readonly-prod-state-psql` for state) to verify that the outcome of the migration was successful.
+Migrations should **only** be applied in the context of a staging or production deployment.
 
 #### Migration troubleshooting
 
