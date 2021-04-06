@@ -56,6 +56,8 @@ NOTE: There is a strange behavior that sometimes occurs with enums and auto-gene
 
 3. Check that the generated migration looks right.
 
+NOTE: If you created a table that references a new Enum, it is very likely that your migration creates a new enum implicitly on upgrade but does not delete it on downgrade. If this is the case, make sure to add a line along the lines of op.execute('DROP TYPE <new_type>;') to the downgrade portion of your migration.
+
 ##### Changing the type or format of existing data
 
 1. Run `python -m recidiviz.tools.migrations.autogenerate_migration --database <database identifier> --message <message name>` from your local machine (not `prod-data-client`) before making any changes to `schema.py`. This should generate an empty migration.
