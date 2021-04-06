@@ -66,7 +66,7 @@ NOTE: There is a strange behavior that sometimes occurs with enums and auto-gene
 
 Whereas previously developers were responsible for applying migrations before merging, this is no longer the case.
 
-Migrations should **only** be applied in the context of a staging or production deployment.
+Migrations should **only** be applied in the context of a staging or production deployment, and they should only be run by a Recidiviz employee with the appropriate set of permissions.
 
 #### Migration troubleshooting
 
