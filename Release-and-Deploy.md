@@ -7,7 +7,7 @@ Because the release is a tag against our monolithic platform repository which co
 When creating a new release, make sure to do the following:
 * Set a tag version using a [semantic versioning](https://semver.org/) format, e.g. `v1.1.15`.
   * Generally, increment the rightmost digit. Increment the middle digit when there has been a major milestone release. Increment the leftmost digit only when there is a platform-shifting, backwards-incompatible shift. This should practically never happen.
-* Choose a target branch, i.e. `master` if creating a release you intend to eventually deploy it to production
+* Choose a target branch, i.e. `main` if creating a release you intend to eventually deploy it to production
 * Set a release title based on the current date, e.g. `2019-10-06 Release`. If multiple releases are created in a day, append a number to the end, e.g. `2019-10-06 Release #2`.
 * Add brief release notes indicating the changes in this release candidate relative to the most recent release. If this release is experimental and not meant to be deployed to production, make that very clear in the notes.
 
