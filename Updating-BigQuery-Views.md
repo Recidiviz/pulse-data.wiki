@@ -11,7 +11,7 @@ It is quick and easy to add or update BigQuery views, but order of operations sh
 
 1. Thus, adding a new view that involves a downstream consumer update should typically require one pull request in `recidiviz-data` for the BigQuery view and one in the downstream app for the consumption
    1. _DO NOT_ merge the app pull request before the `recidiviz-data` pull request
-   1. Once both PRs are merged into master, you must wait until there has been a new deploy of the `recidiviz-data` platform to production before deploying a new version of the app that relies on the new query
+   1. Once both PRs are merged into main, you must wait until there has been a new deploy of the `recidiviz-data` platform to production before deploying a new version of the app that relies on the new query
    1. Double check that the file that the new logic depends on is in the appropriate metric storage bucket before deploying the dashboard to production
       1. Dashboard view data is exported every morning around 6am PT. To trigger a manual export of the dashboard view data, publish a message (any message) to the appropriate Pub/Sub topic 
 
