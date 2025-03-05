@@ -120,28 +120,6 @@ While most of the entity matching algorithm is state-agnostic, our entity matche
 - State-specific post-processing
     - Code executed after entity matching finishes, but before results are committed to the DB.
     - A common example is matching, say, StateSupervisionViolations into StateSupervisionPeriods by date where there is no discrete reference from the former to the latter. Violations with violation dates between the supervision period start and termination dates would be matched in this case.
-# Known limitations
-## No merging of "standalone" entities
-
-Entity matching works exclusively within a single StatePerson tree. As standalone entities, by definition, apply to multiple people at once, we currently do not merge standalone entities - even if they share the same `external_id`. 
-
-This means that grouping of standalone entities must occur later in either BigQuery or Dataflow. Future schema updates should lift this limitation.
-
-## Matching happens serially
-
-Entity matching can be relatively slow. Currently we loop through all ingested StatePersons and attempt to match them to DB entities serially. This could be optimized by parallelizing parts of this process. 
-
-## No entity deletion
-
-This is not an entity matching specific problem, but we do not have ways to safely delete entities from our schema during ingest. In entity matching, we can occasionally create "dangling placeholders". These are placeholder objects that have no non-placeholder children. In an ideal world, we’d delete these entities, as they serve no purpose; however we cannot do that currently.  
-
-There is no technical issue with these dangling placeholders, it’s just extra clutter in our tables that isn’t immediately intuitive. We intend to add support for safe deletion of entities during ingest, which would solve this problem of dangling placeholders.
-
-## Entity matching errors stop updates midway through the tree
-
-Occasionally there are errors in entity matching. This can happen when one ingested entity matches multiple DB entities, or vice versa. When this happens, entity matching is stopped for the specific StatePerson tree, and an error is counted. At this point the StatePerson tree could be partially updated (i.e. we matched and updated some higher-level entities, but an error was thrown at an entity much farther down the entity tree). When there are enough errors within a single ingest run, ingest halts altogether. However if we are beneath that threshold, we persist the results of the ingest run.
-
-This means that if a small number of entity matching errors are thrown, such that we stay beneath our threshold, we could ingest partially updated information for the problematic StatePerson trees. In practice, we set error thresholds in production to low enough levels that this should rarely happen, but there is a non-zero chance and the effects are difficult to predict.
 
 # Developer tips to make entity matching easier 
 
