@@ -13,16 +13,13 @@
 * Schemas
   * [State Corrections and Supervision](https://github.com/Recidiviz/pulse-data/wiki/State-Corrections-and-Supervision-Schema)
   * [County Corrections](https://github.com/Recidiviz/pulse-data/wiki/County-Correction-Schema)
-  * Expansion
 * Methodology
   * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extraction)
   * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Normalization)
   * [Entity Matching](https://github.com/Recidiviz/pulse-data/wiki/Entity-Matching)
-  * Recidivism Measurement
 * Development
   * [Local Development](https://github.com/Recidiviz/pulse-data/wiki/Local-Development)
   * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
-  * Add a New Schema
   * [Update BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
   * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
   * Operations
