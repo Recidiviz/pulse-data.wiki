@@ -17,11 +17,3 @@
   * [Data Extraction](https://github.com/Recidiviz/pulse-data/wiki/Data-Extraction)
   * [Data Normalization](https://github.com/Recidiviz/pulse-data/wiki/Data-Normalization)
   * [Entity Matching](https://github.com/Recidiviz/pulse-data/wiki/Entity-Matching)
-* Development
-  * [Local Development](https://github.com/Recidiviz/pulse-data/wiki/Local-Development)
-  * [Create a Scraper](https://github.com/Recidiviz/pulse-data/wiki/Create-a-Scraper)
-  * [Update BigQuery Views](https://github.com/Recidiviz/pulse-data/wiki/Updating-BigQuery-Views)
-  * [Continuous Integration](https://github.com/Recidiviz/pulse-data/wiki/Continuous-Integration)
-  * Operations
-    * [Database Ops](https://github.com/Recidiviz/pulse-data/wiki/Database-Ops)
-    * [Release and Deploy](https://github.com/Recidiviz/pulse-data/wiki/Release-and-Deploy)
