@@ -1,8 +1,8 @@
 # Direct Ingest
 
-Direct ingest is the most straight-forward ingest channel in our system: a justice agency, government body, or other partner directly sends data into the Recidiviz platform. The orchestration logic for direct ingest is much simpler than scrape-based ingest, for the simple reason that we have control over the gateway through which information passes, whereas in scrape-based ingest we must be ready to parse information in any conceivable page structure.
+Justice agencies, government bodies, or other partners directly sends data into the Recidiviz platform for product development and analysis.
 
-The information we receive through direct ingest tends to be much richer in detail and time coverage, as it is acquired directly from the source, through partnership with the providing organization. This means that the normalization configuration tends to be more complex, and there tends to be at least a small amount of non-boilerplate logic involved to handle unique quirks in these systems.
+The information we receive through ingest tends to be rich in detail and time coverage, as it is acquired directly from the source, through partnership with the providing organization. This means that the normalization configuration tends to be complex to ensure accurate and complete representation of ground truth.
 
 ## General controller structure
 
