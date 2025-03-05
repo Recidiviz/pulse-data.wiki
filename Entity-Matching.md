@@ -82,11 +82,6 @@ Entity matching supports the ingestion of placeholder entities by:
     DB: StatePerson -> StateSentenceGroup (placeholder) -> StateSupervisionSentence
     
     Result: StatePerson\` -> StateSentenceGroup\` -> StateSupervisionSentence\` 
-## Ingesting new entities with non-person root classes
-
-*Note:* This use case should effectively disappear with the introduction of SQL-based preprocessing. For efficiency sake, all processed ingest views should have a reference to the StatePerson. 
-
-In states that were not created with SQL-based preprocessing (ND), it is possible to ingest a file that does *not* have a reference to the StatePerson. In ND, some files only have references to the StateSentenceGroup (one level beneath StatePerson). Entity matching supports ingesting files that start at a non-person level. In these cases, as long as the DB already includes an entity tree that includes a relationship between that, say, StateSentenceGroup and the StatePerson, then entity matching will match to the StateSentenceGroup and in turn to the StatePerson. 
 
 # Concepts
 
