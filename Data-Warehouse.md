@@ -7,8 +7,7 @@ BigQuery is organized into datasets, which in turn contain tables and views. Que
 At present, our warehouse is organized in the following fashion:
 * A separate BigQuery cluster exists for both staging and production, with no intermingling of data or user permissions
 * Each cluster is divided into datasets as follows:
-  * A state dataset which includes all of the individual-level data exported from our state corrections and supervision schema
-  * A county dataset which includes all of the individual-level data exported from our county corrections schema, as well as the scrape-based aggregate ingest output with which it is frequently joined
+  * Individual state datasets which include all of the individual-level data exported from our state corrections and supervision schema on a per-state basis
   * A Dataflow output dataset which includes all of the metrics produced by our [batch processing pipelines](https://github.com/Recidiviz/pulse-data/wiki/Batch-Processing-with-Dataflow)
   * A dataset for each consumer that relies on metric packages exported from BigQuery into Cloud Storage, e.g. a dataset for the views that power our Dashboard application
   * Datasets containing exogenous data dumps that we join against our own datasets for analysis, e.g. data from public sources or from partner criminal justice organizations
@@ -45,4 +44,4 @@ One more Cloud Function listens to the batch processing Pub/Sub topic and trigge
 ## Manual access
 At this point, we have automatically updated the datasets for both our ingested data and our calculations in the warehouse to their freshest state, and made these available for consuming applications. Data scientists and researchers with access can also make use of this information with direct BigQuery access to designated datasets.
 
-Many human users can tolerate changes in the dataset and prefer the knowledge that they always have the freshest state of the underlying data. But users who prefer stable data checkpoints may clone a particular table or dataset  and perform their work thereupon. This is a trivial operation in the BigQuery UI. Users are encouraged to keep these copies within their own sandboxed datasets.
+Many human users can tolerate changes in the dataset and prefer the knowledge that they always have the freshest state of the underlying data. But users who prefer stable data checkpoints may clone a particular table or dataset and perform their work thereupon. This is a trivial operation in the BigQuery UI. Users are encouraged to keep these copies within their own sandboxed datasets.
