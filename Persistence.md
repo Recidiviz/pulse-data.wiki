@@ -75,6 +75,3 @@ As discussed in detail in [Temporal Tables](https://github.com/Recidiviz/pulse-d
 The SQLAlchemy session is passed from `database.py` to `historical_snapshot_update.py` so that both primary and historical table writes happen within the same transaction. 
 
 Once the historical update has completed successfully, the `database.py#save_record_trees` call returns and the caller commits the session, sealing the entire transaction in the database. If a failure occurred during snapshot updating, the error propagates upward until it gets caught, at which point the transaction is explicitly rolled back.
-
-## Scrape-based aggregate ingest
-Public reports ingested via our [scrape-based aggregate ingest channel](https://github.com/Recidiviz/pulse-data/wiki/Aggregate-Ingest) have their own persistence flow, within `recidiviz.persistence.database.aggregate`. This includes SQLAlchemy ORM entity models for different aggregate tables, and a `dao.py` class for writing ingested numbers. This has little overlap with the rest of the logic described above.
